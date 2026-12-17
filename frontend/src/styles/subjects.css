@@ -1,0 +1,302 @@
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 26px 22px 20px;
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.subject-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.subject-card.is-highlighted {
+  border-color: rgba(242, 165, 65, 0.85);
+  box-shadow: 0 0 0 4px rgba(242, 165, 65, 0.3), var(--shadow-md);
+}
+
+.subject-card-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--subject-color, var(--ember)), rgba(255, 253, 249, 0));
+}
+
+.subject-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.subject-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--subject-color, var(--ember));
+  color: #fffaf4;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 12px 20px -12px var(--subject-color, var(--ember));
+}
+
+.subject-card-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.subject-card-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.subject-card-title-wrap .exam-pill {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.subject-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin: -4px -8px 0 0;
+}
+
+.subject-card-desc {
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.subject-card-desc-empty {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* --- Weekly progress ------------------------------------------------------------------------- */
+.subject-week {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 13px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper-soft);
+}
+
+.subject-week-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.subject-week-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.subject-week-figure {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.subject-week-figure strong {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.subject-week .progress > span,
+.progress-subject > span {
+  background: var(--subject-color, var(--ember));
+}
+
+.subject-week-foot {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.subject-week-foot span {
+  color: var(--ink-muted);
+}
+
+/* --- Stats ------------------------------------------------------------------------------------ */
+.subject-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+
+.subject-stats > div {
+  min-width: 0;
+  padding: 8px 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+  text-align: center;
+}
+
+.subject-stats dt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.subject-stats dt svg {
+  flex-shrink: 0;
+}
+
+.subject-stats dd {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.subject-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.subject-card-foot .btn-sm {
+  padding: 0 11px;
+}
+
+.subject-card-skeleton {
+  pointer-events: none;
+  gap: 11px;
+  padding-top: 28px;
+}
+
+.subject-card-skeleton:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--line);
+}
+
+/* ============================================================================================
+ * Colour swatches (SubjectModal)
+ * ========================================================================================== */
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 4px 2px;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--swatch, var(--ember));
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 253, 249, 0.5),
+    0 5px 10px -6px rgba(42, 30, 23, 0.45);
+  transition:
+    transform 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+
+button.swatch:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.swatch.is-selected {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--swatch, var(--ember)),
+    0 8px 14px -8px rgba(42, 30, 23, 0.4);
+}
+
+.swatch svg {
+  filter: drop-shadow(0 1px 2px rgba(30, 23, 19, 0.45));
+}
+
+.swatch-current {
+  cursor: default;
+}
+
+/* ============================================================================================
+ * Responsive
+ * ========================================================================================== */
+@media (max-width: 720px) {
+  .subject-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .subject-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subject-card {
+    padding: 24px 16px 16px;
+  }
+}
