@@ -2,6 +2,8 @@
 
 A study tracker built with Django REST Framework and React. It keeps subjects, focus sessions, tasks, notes and past question papers in one place and calculates weekly stats from your activity.
 
+Live demo: https://kindling-jet.vercel.app (demo account: `demo` / `KindleDemo2026!`)
+
 ![Dashboard](docs/screenshots/dashboard.png)
 
 ## Features
